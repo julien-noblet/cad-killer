@@ -44,7 +44,7 @@ let
 
     outputHashAlgo = "sha256";
     outputHashMode = "recursive";
-    outputHash = "sha256-Pwj/9x6tGjbIitXRR9RKOmicDFyqQ0B+GPwuFJnqem4=";
+    outputHash = "sha256-jBGyvvqqio0+CgH0Ltt8XV5H/WLzoHXiEHfaQucVBSU=";
   };
 
   site = pkgs.stdenvNoCC.mkDerivation {
