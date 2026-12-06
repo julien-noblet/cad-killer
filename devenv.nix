@@ -44,7 +44,7 @@ let
 
     outputHashAlgo = "sha256";
     outputHashMode = "recursive";
-    outputHash = "sha256-w683XbO8ly8WwRlpO6FIOj9FobkYyx/q1na5VQtTEvU=";
+    outputHash = "sha256-suq/QuQxyiQvOP+j5c10SwJ+q6Y9YQ43n2mWb93EiKI=";
   };
 
   site = pkgs.stdenvNoCC.mkDerivation {
@@ -253,10 +253,10 @@ in
       excludes = [ "^(bun\\.lock|devenv\\.lock|skills-lock\\.json)$" ];
     };
 
-    eslint = {
+    oxlint = {
       enable = true;
-      name = "eslint";
-      entry = "bunx eslint";
+      name = "oxlint";
+      entry = "bunx oxlint --type-aware";
       files = "\\.(js|jsx|ts|tsx|mjs)$";
       pass_filenames = true;
     };
