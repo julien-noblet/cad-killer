@@ -45,15 +45,16 @@ describe("photon.ts check search control options and formatting", () => {
     test("minChar handles short city names and character length", () => {
       const minChar = photonControlOptions.minChar;
       expect(typeof minChar).toBe("function");
-      if (typeof minChar === "function") {
-        expect(minChar("y")).toBe(true);
-        expect(minChar("eu")).toBe(true);
-        expect(minChar("by")).toBe(true);
-        expect(minChar("a")).toBe(false);
-        expect(minChar("pa")).toBe(false);
-        expect(minChar("par")).toBe(true);
-        expect(minChar("paris")).toBe(true);
+      if (typeof minChar !== "function") {
+        throw new Error("Expected minChar to be a function");
       }
+      expect(minChar("y")).toBe(true);
+      expect(minChar("eu")).toBe(true);
+      expect(minChar("by")).toBe(true);
+      expect(minChar("a")).toBe(false);
+      expect(minChar("pa")).toBe(false);
+      expect(minChar("par")).toBe(true);
+      expect(minChar("paris")).toBe(true);
     });
   });
 

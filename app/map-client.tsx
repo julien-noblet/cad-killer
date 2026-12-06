@@ -4,7 +4,7 @@ import { useEffect } from "react";
 
 export default function MapClient() {
   useEffect(() => {
-    import("../src/js/map");
+    void import("../src/js/map");
   }, []);
 
   return null;
