@@ -11,15 +11,20 @@ import { initPrintListeners } from "./print";
 
 import "leaflet-hash";
 
-const container =
+interface LeafletMapContainer extends HTMLElement {
+  _leaflet_id?: number;
+  _leaflet_map?: L.Map;
+}
+
+const container: LeafletMapContainer | null =
   typeof document !== "undefined" ? document.getElementById("map") : null;
 /* eslint-disable no-underscore-dangle */
-if (container && !(container as any)._leaflet_id) {
+if (container && !container._leaflet_id) {
   const mapInstance = L.map(container, { attributionControl: false });
   if (typeof window === "object" && window !== null) {
     window.map = mapInstance;
   }
-  (container as any)._leaflet_map = mapInstance;
+  container._leaflet_map = mapInstance;
   /* eslint-enable no-underscore-dangle */
 
   L.Icon.Default.imagePath = "/cad-killer/images/";
